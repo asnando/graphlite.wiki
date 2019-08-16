@@ -55,3 +55,43 @@ and then
 | where | Object | Object containing filters (static or dynamic) with the [following](#query-filters) configuration.
 | groupBy | String, Array[String] | Property name or list of properties names from the schema to be static used for group by.
 | orderBy | String, Array[String] | Property name or list of properties names to use as order by. It will be overrided when query options receives a new orderBy array on query call.
+
+### Query filters
+Each schema in graph can receive dynnamic or use static query filters to filter the data from the tables. A query filter must be defined inside the <b>where</b> object inside the query graph node. Query filter supports the following keys:
+
+| Name | Type | Description | Acceptable values |
+| ---- | ---- | ----------- | --------- |
+| property | String | Schema property name to be used. | -
+| properties | Array[String] | List of schema properties names to be used. Will create a ```and``` or ```or``` condition based on the ```join``` definition. | -
+| parser | String, Function | Parses the query input for filter before querying the data. | -
+| operator | String | Represents | equals ```=propName, =```, more than ```>propName, >```, less than ```<propName, <```, begins with ```%propName, ^%```, ends with ```propName%, ...%```, contains ```%propName%, %%```, globed ```*propName, *```, differs ```<>propName, <>``` |
+| join | String | The type of concatenation to be used when property refers to a list of properties or the value inputed for query contains " "(spaces). | and ```&&```, or ```||```
+| htm | Boolean | Indicates if schema properties with [htm](#htm) support must be hightlighted when using this filter. | -
+
+Example:
+
+```js
+{
+  product: {
+    properties: '*',
+    where: {
+      text: {
+        property: 'keywords',
+        operator: '^%',
+        htm: true,
+      }
+    }
+  }
+}
+```
+
+Query filters can also be used as a simple string but it supports less functionalities:
+
+```js
+{
+  // ...
+  where: {
+    description: '=productDescription',
+  }
+}
+```
