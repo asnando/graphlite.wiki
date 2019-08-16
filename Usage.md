@@ -1,4 +1,3 @@
-## Usage
 ```javascript
 const Graphlite = require('graphlite');
 
