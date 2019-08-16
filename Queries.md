@@ -67,6 +67,7 @@ Each schema in graph can receive dynnamic or use static query filters to filter 
 | operator | String | Represents | equals ```=propName, =```, more than ```>propName, >```, less than ```<propName, <```, begins with ```%propName, ^%```, ends with ```propName%, ...%```, contains ```%propName%, %%```, globed ```*propName, *```, differs ```<>propName, <>``` |
 | join | String | The type of concatenation to be used when property refers to a list of properties or the value inputed for query contains " "(spaces). | and ```&&```, or ```||```
 | htm | Boolean | Indicates if schema properties with [htm](#htm) support must be hightlighted when using this filter. | -
+| behavior | String | Behavior that tells when to use or not the query filter for nested nodes conditions. For example, if you wanna fetch products with a sub list and wants to always bring the top 10 items, then use the ```preserve``` behavior. Otherwise the query will only return the items which matched the nodes conditions. The default behavior is ```restrict```. | ```restrict``` or ```preserve```
 
 Example:
 
