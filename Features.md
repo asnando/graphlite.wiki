@@ -1,0 +1,8 @@
+- Schemas ```(with association between them)```
+- Queries
+- Multi level array graph response with ```array``` and ```sub objects``` directly from the database (using the ```json1``` builtin extension)
+- Schema properties response types and parsers
+- JavaScript response parser for accurate types
+- Custom query filters
+- Locale support
+- HTM - Hightlight text match
