@@ -32,3 +32,4 @@ The name for the field that will be showed by the query response will be resolve
 | alias | String | The name of the column into database that the property refers to | - |
 | useLocale | Boolean | If property supports [multi lang](#locales) feature | -
 | htm | Boolean | If [Hightlight text match](#htm) feature must be used for this field | -
+| raw | String | Raw query containing $1 markups where the real column name will be replaced in. Prefers this query definition when rendering the field name inside the select area json object | -
